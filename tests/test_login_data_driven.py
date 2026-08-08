@@ -1,0 +1,78 @@
+import time
+import pytest
+from playwright.sync_api import expect
+from pages.home_page import HomePage
+from pages.login_page import LoginPage
+from pages.my_account_page import MyAccountPage
+from utilities.data_reader_util import read_csv_data, read_excel_data, read_json_data
+
+# load/read the data from the test data file
+
+csv_data = read_csv_data("testdata/logindata.csv")
+json_data = read_json_data("testdata/logindata.json")
+excel_data = read_excel_data("testdata/logindata.xlsx","Sheet1")
+
+@pytest.mark.parametrize("testName,email,password,expected",csv_data)
+def test_login_data_driven_csv(page,testName,email,password,expected):
+    home_page = HomePage(page)
+    login_page = LoginPage(page)
+    my_account_page = MyAccountPage(page)
+
+    home_page.click_my_account()
+    home_page.click_login()
+
+    print(f"Running test name is: {testName}")
+    login_page.set_email(email)
+    login_page.set_password(password)
+    login_page.click_login_btn()
+
+    time.sleep(3)
+
+    if expected=="success":
+        expect(my_account_page.get_my_account_page_heading()).to_be_visible(timeout=2000)
+    else:
+        expect(login_page.get_error_msg()).to_be_visible(timeout=2000)
+
+
+@pytest.mark.parametrize("testName,email,password,expected",json_data)
+def test_login_data_driven_json(page,testName,email,password,expected):
+    home_page = HomePage(page)
+    login_page = LoginPage(page)
+    my_account_page = MyAccountPage(page)
+
+    home_page.click_my_account()
+    home_page.click_login()
+
+    print(f"Running test name is: {testName}")
+    login_page.set_email(email)
+    login_page.set_password(password)
+    login_page.click_login_btn()
+
+    time.sleep(3)
+
+    if expected=="success":
+        expect(my_account_page.get_my_account_page_heading()).to_be_visible(timeout=2000)
+    else:
+        expect(login_page.get_error_msg()).to_be_visible(timeout=2000)
+
+
+@pytest.mark.parametrize("testName,email,password,expected",excel_data)
+def test_login_data_driven_excel(page,testName,email,password,expected):
+    home_page = HomePage(page)
+    login_page = LoginPage(page)
+    my_account_page = MyAccountPage(page)
+
+    home_page.click_my_account()
+    home_page.click_login()
+
+    print(f"Running test name is: {testName}")
+    login_page.set_email(email)
+    login_page.set_password(password)
+    login_page.click_login_btn()
+
+    time.sleep(3)
+
+    if expected=="success":
+        expect(my_account_page.get_my_account_page_heading()).to_be_visible(timeout=2000)
+    else:
+        expect(login_page.get_error_msg()).to_be_visible(timeout=2000)

@@ -1,0 +1,4 @@
+testName,email,password,expected
+Valid login,adi909@gmail.com,Welcome@01,success
+Valid login,sharan12@gmail.com,Welcome@01,success
+Invalid login,abcxyz@xyz.com,abcxyx,failure
