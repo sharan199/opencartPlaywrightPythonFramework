@@ -17,12 +17,13 @@ Expected Result:
 The Search Results page should appear, and the searched product should be
 visible in the search results list.
 """
+import pytest
 from playwright.sync_api import expect
 from pages.home_page import HomePage
 from pages.search_results_page import SearchResultsPage
 from config import Config
 
-
+pytest.mark.regression
 def test_product_search(page):
     home_page = HomePage(page)
     search_result_page = SearchResultsPage(page)
