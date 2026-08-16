@@ -1,0 +1,8 @@
+"DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
+"","4959","test_valid_user_login","tests","2026-08-11","passed","2026-08-11","","test_login","",""
+"
+Automated Test Case: Verify that a logged-in user can successfully log out of the application.
+","2226","test_user_logout","tests","2026-08-11","passed","2026-08-11","","test_user_logout","",""
+"
+Automated Test Case: Verify user can search and add a product to the cart.
+","1454","test_add_product_to_cart","tests","2026-08-11","passed","2026-08-11","","test_add_product_to_cart","",""

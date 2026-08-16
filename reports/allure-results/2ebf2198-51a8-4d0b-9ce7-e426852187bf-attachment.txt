@@ -1,8 +1,0 @@
-[OK] Starting browser: chromium
-[OK] Headless mode: False (headed=True)
-[INFO] Navigating to: https://tutorialsninja.com/demo/
-[TRACE] Tracing enabled - capturing screenshots and actions
-Running test name is: Valid login
-[RESULT] Test 'test_login_data_driven_json[Valid login-adi909@gmail.com-Welcome@01-success]' result: [PASS]
-[SAVE] Trace saved: reports/traces/test_login_data_driven_json[Valid login-adi909@gmail.com-Welcome@01-success]_trace.zip
-[CLEANUP] Closing browser context and stopping Playwright...

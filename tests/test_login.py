@@ -33,12 +33,15 @@ Expected Result:
 The "My Account" page should appear, confirming a successful login.
 """
 import time
+
+import pytest
 from playwright.sync_api import expect
 from pages.home_page import HomePage
 from pages.login_page import LoginPage
 from pages.my_account_page import MyAccountPage
 from config import Config
 
+@pytest.mark.sanity
 def test_invalid_user_login(page):
     home_page = HomePage(page)
     login_page = LoginPage(page)
@@ -54,7 +57,7 @@ def test_invalid_user_login(page):
 
     expect(login_page.get_error_msg()).to_be_visible(timeout=2000)
 
-
+@pytest.mark.regression
 def test_valid_user_login(page):
     home_page = HomePage(page)
     login_page = LoginPage(page)

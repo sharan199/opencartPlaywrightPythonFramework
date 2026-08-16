@@ -12,6 +12,7 @@ csv_data = read_csv_data("testdata/logindata.csv")
 json_data = read_json_data("testdata/logindata.json")
 excel_data = read_excel_data("testdata/logindata.xlsx","Sheet1")
 
+@pytest.mark.datadriven
 @pytest.mark.parametrize("testName,email,password,expected",csv_data)
 def test_login_data_driven_csv(page,testName,email,password,expected):
     home_page = HomePage(page)
